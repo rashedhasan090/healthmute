@@ -1,0 +1,18 @@
+services:
+  api:
+    build: .
+    depends_on:
+      worker:
+        condition: service_healthy
+  worker:
+    build:
+      context: .
+      dockerfile: worker.Dockerfile
+  web:
+    build:
+      context: .
+      dockerfile: web.Dockerfile
+    healthcheck:
+      test: ["CMD-SHELL", "curl localhost:3000/ | grep ok"]
+      interval: 5s
+      timeout: 5s
